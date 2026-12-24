@@ -1,28 +1,30 @@
 import React from 'react';
-import { FiBookOpen, FiGlobe } from 'react-icons/fi';
 import { profile } from '../../profile';
 
 export default function About() {
   return (
-    <section id="about" className="section about-section" aria-labelledby="about-title" tabIndex={-1}>
-      <div className="container about-layout">
-        <div>
-          <h2 id="about-title">About me<span>.</span></h2>
-          <p>I’m a full-stack software engineer based in {profile.location}, with over four years of production experience building web applications for international clients.</p>
-          <p>I focus on clean component architecture, efficient APIs, and database performance. I enjoy working with product stakeholders to turn complex workflows into interfaces people can use confidently.</p>
-        </div>
-        <dl className="about-facts">
-          <div>
-            <dt><FiGlobe aria-hidden="true" /> Availability</dt>
-            <dd>{profile.availability}</dd>
-          </div>
-          <div>
-            <dt><FiBookOpen aria-hidden="true" /> Education</dt>
-            <dd>BS Computer Science, COMSATS University, Lahore · 2018–2022</dd>
-            <dd>Specialization in Artificial Intelligence</dd>
-          </div>
-        </dl>
+    <section id="about" className="section container about" aria-labelledby="about-title" tabIndex={-1}>
+      <div>
+        <h2 id="about-title">About</h2>
+        <p className="about-lead">I enjoy working with product stakeholders to turn complex workflows into interfaces people can use confidently.</p>
+        <p className="about-text">That takes clean component architecture, efficient APIs and a database that stays fast as the data grows, so I work across all three. I’ve built products for international SaaS clients in inventory, e-commerce and marketing operations.</p>
       </div>
+      <dl className="about-facts">
+        <div>
+          <dt>Education</dt>
+          <dd>BS Computer Science, COMSATS University, Lahore</dd>
+          <dd>Specialized in Artificial Intelligence, with a final-year project in ML/AI</dd>
+          <dd>Sep 2018 to Aug 2022</dd>
+        </div>
+        <div>
+          <dt>Based in</dt>
+          <dd>{profile.location}</dd>
+        </div>
+        <div>
+          <dt>Availability</dt>
+          <dd>{profile.availability}</dd>
+        </div>
+      </dl>
     </section>
   );
 }
