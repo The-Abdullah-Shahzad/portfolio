@@ -1,4 +1,5 @@
 import React from 'react';
+import Timeline from './Timeline';
 
 const roles = [
   {
@@ -6,8 +7,10 @@ const roles = [
     start: '2025-12',
     startLabel: 'Dec 2025',
     highlights: [
-      'Lead frontend architecture for client-facing SaaS products, with a focus on reusable components, state management, and API integration.',
-      'Work with product stakeholders on feature requirements and help improve code quality through peer reviews and CI practices.',
+      'Lead frontend development on client-facing SaaS products, owning component architecture decisions and code quality standards across the team.',
+      'Work directly with product stakeholders to turn requirements into scalable, maintainable features.',
+      'Introduce best practices for state management, API integration and reusable component design.',
+      'Review peers’ code and help improve development workflows and CI discipline.',
     ],
   },
   {
@@ -17,32 +20,33 @@ const roles = [
     end: '2025-12',
     endLabel: 'Dec 2025',
     highlights: [
-      'Built full-stack features for 7+ client projects across inventory, e-commerce, marketing operations, and service portals.',
-      'Designed a queue-based CSV import pipeline with live WebSocket progress, optimized PostgreSQL queries, and integrated SendGrid campaign events.',
+      'Built and maintained full-stack features across 7+ client projects in inventory, e-commerce, marketing operations and service portals.',
+      'Architected a queue-based pipeline with NestJS Queues and MySQL that imports CSV files of 5 million records with live WebSocket progress.',
+      'Designed and indexed PostgreSQL schemas, improving query performance on large datasets.',
+      'Integrated SendGrid webhooks so marketing teams could track email campaign events.',
+      'Delivered pixel-perfect, responsive interfaces from Figma designs across multiple products, working with international clients and backend teams.',
     ],
   },
 ];
 
 export default function Experience() {
   return (
-    <section id="experience" className="section container experience-section" aria-labelledby="experience-title" tabIndex={-1}>
-      <div className="section-heading">
-        <h2 id="experience-title">Experience<span>.</span></h2>
-      </div>
-      <ol className="career-list">
-        {roles.map(({ company, start, startLabel, end, endLabel, highlights }) => (
-          <li className="career-entry" key={company}>
-            <div>
-              <p className="career-date">
-                <time dateTime={start}>{startLabel}</time> – {end ? <time dateTime={end}>{endLabel}</time> : 'Present'}
-              </p>
+    <section id="experience" className="section band" aria-labelledby="experience-title" tabIndex={-1}>
+      <div className="container">
+        <h2 id="experience-title">Experience</h2>
+        <Timeline />
+        <ol className="career-list">
+          {roles.map(({ company, start, startLabel, end, endLabel, highlights }) => (
+            <li key={company}>
               <h3>{company}</h3>
-              <p className="career-title">Software Engineer</p>
-            </div>
-            <ul className="career-highlights">{highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
-          </li>
-        ))}
-      </ol>
+              <p className="career-title">
+                Software Engineer, <time dateTime={start}>{startLabel}</time> to {end ? <time dateTime={end}>{endLabel}</time> : 'present'}
+              </p>
+              <ul className="points">{highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
